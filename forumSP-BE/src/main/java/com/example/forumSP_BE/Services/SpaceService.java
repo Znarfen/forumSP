@@ -75,12 +75,13 @@ public class SpaceService {
 
     /** From a description returns a list of fitting spaces (where the firs one has the best match). */
     public ResponseEntity getMatchingSpaces(String description) {
-        // System.out.println("Searching for spaces matching description: " + description);
 
         List<SpaceSchema> spaces = spaceRepository.findAll();
         List<Map<String, Object>> finalList = new ArrayList<>();
 
-        String desc = ' ' + description.toLowerCase() + '\0';
+        final String desc = description.toLowerCase() + '\0';
+        final int descLen = desc.length() -1;
+
         int[] points = new int[spaceRepository.findAll().size()];
         int[] maxPoints = new int[spaceRepository.findAll().size()];
         float score = 0.00f;
@@ -96,10 +97,12 @@ public class SpaceService {
         for (int i = 0; i < spaces.size(); i++) {
             for (String tag : spaces.get(i).getTags()) {
                 maxPoints[i]++;
+
+                // Prevent out of bound
+                if (descLen < tag.length()) continue;
                 
-                // if (desc.contains(tag)) points[i]++; <- I do this but kinda not.
                 repeat = false;
-                dIndex = 0;
+                dIndex = -1;
                 while (desc.charAt((dIndex++)+tag.length()) != '\0') {
                     word = "";
                     check = true;
@@ -113,9 +116,8 @@ public class SpaceService {
                     if (check) {
                         points[i]++;    
                         if (repeat) maxPoints[i]++;
-                        repeat = true;
+                        else repeat = true;
                     }
-                    //System.out.println("check: " + word + "\t match: " + tag + "\t points: " + points[i]);
                 }
             }
         }
@@ -178,7 +180,5 @@ public class SpaceService {
         */
 
         return ResponseEntity.ok("");
-
-
     }
 }

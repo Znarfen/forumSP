@@ -1,4 +1,4 @@
-package com.example.forumSP_BE.Controlers;
+package com.example.forumSP_BE.Controllers;
 
 import java.security.Principal;
 
@@ -16,10 +16,10 @@ import com.example.forumSP_BE.Services.*;
 import tools.jackson.databind.JsonNode;
 
 @RestController 
-public class SpaceControler {
+public class SpaceController {
     private final SpaceService spaceService;
 
-    public SpaceControler(SpaceService spaceService, PostService postService) {this.spaceService = spaceService;}
+    public SpaceController(SpaceService spaceService, PostService postService) {this.spaceService = spaceService;}
     
     @PostMapping("/addSpace")
     public ResponseEntity<?> addSpace(@RequestBody JsonNode body, Principal principal) {

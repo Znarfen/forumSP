@@ -31,8 +31,8 @@ public class SecurityConfig {
                     // spaces
                     .requestMatchers(HttpMethod.POST, "/addSpace").fullyAuthenticated()
                     .requestMatchers(HttpMethod.POST, "/{spaceName}/addPost").fullyAuthenticated()
-                    .requestMatchers(HttpMethod.GET, "/getAllSpaces").permitAll()
-                    .requestMatchers(HttpMethod.GET, "/getAllSpaces/names").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/spaces").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/spaces/names").permitAll()
                     .requestMatchers(HttpMethod.GET, "/{spaceName}/getPosts").permitAll()
                     .requestMatchers(HttpMethod.GET, "/{spaceName}").permitAll()
                     .requestMatchers(HttpMethod.GET, "/getSuggestedSpaces").permitAll()

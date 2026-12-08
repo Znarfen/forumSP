@@ -1,4 +1,4 @@
-package com.example.forumSP_BE.Controlers;
+package com.example.forumSP_BE.Controllers;
 
 import java.security.Principal;
 
@@ -20,12 +20,12 @@ import tools.jackson.databind.JsonNode;
  */
 
 @RestController 
-public class Controler {
+public class Controller {
     private final PostService postService;
     private final SpaceService spaceService;
     private final UserService userService;
 
-    public Controler(PostService postService, SpaceService spaceService, UserService userService) {
+    public Controller(PostService postService, SpaceService spaceService, UserService userService) {
         this.postService = postService;
         this.spaceService = spaceService;
         this.userService = userService;
@@ -37,7 +37,6 @@ public class Controler {
     if (body.get("title") == null || body.get("content") == null) {
         return ResponseEntity.badRequest().body("Missing required fields: title and/or content");
     }
-
     /* 
     createPost() creates a new post and returns the id of the creaded post
     linkPost() liks the post to the space

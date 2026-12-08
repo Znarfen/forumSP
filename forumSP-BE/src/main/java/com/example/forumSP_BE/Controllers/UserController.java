@@ -1,4 +1,4 @@
-package com.example.forumSP_BE.Controlers;
+package com.example.forumSP_BE.Controllers;
 
 import java.security.Principal;
 
@@ -12,10 +12,10 @@ import com.example.forumSP_BE.Schemas.UserSchema;
 import com.example.forumSP_BE.Services.UserService;
 
 @RestController 
-public class UserControler {
+public class UserController {
     private final UserService userService;
     
-    public UserControler(UserService userService) {this.userService = userService;}
+    public UserController(UserService userService) {this.userService = userService;}
 
     @PostMapping("/register")
     public ResponseEntity<String> registerUser(@RequestBody UserSchema user) {

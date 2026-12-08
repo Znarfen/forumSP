@@ -1,4 +1,4 @@
-package com.example.forumSP_BE.Controlers;
+package com.example.forumSP_BE.Controllers;
 
 import java.security.Principal;
 
@@ -16,8 +16,8 @@ import com.example.forumSP_BE.Services.*;
 import tools.jackson.databind.JsonNode;
 
 @RestController 
-public class PostControler {
+public class PostController {
     private final PostService postService;
 
-    public PostControler(PostService postService) {this.postService = postService;}
+    public PostController(PostService postService) {this.postService = postService;}
 }
